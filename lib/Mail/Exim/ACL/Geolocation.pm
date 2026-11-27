@@ -108,11 +108,14 @@ version 1.005
 
     warn
       domains = +local_domains : +relay_to_domains
-
       set acl_m_country_code = ${perl{country_code}{$sender_host_address}}
+      condition = ${if def:acl_m_country_code}
       add_header = X-Sender-Host-Country: $acl_m_country_code
 
+    warn
+      domains = +local_domains : +relay_to_domains
       set acl_m_asn = ${perl{asn_lookup}{$sender_host_address}}
+      condition = ${if def:acl_m_asn}
       add_header = X-Sender-Host-ASN: $acl_m_asn
 
 =head1 DESCRIPTION
