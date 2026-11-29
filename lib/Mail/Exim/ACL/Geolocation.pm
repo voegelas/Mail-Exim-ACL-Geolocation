@@ -202,7 +202,7 @@ the message is sent from a country that you usually don't get email from.
 
   bayes_ignore_header X-Sender-Host-Country
 
-  header UNCOMMON_COUNTRY X-Sender-Host-Country !~ /^(?:DE|FR|US)/
+  header UNCOMMON_COUNTRY X-Sender-Host-Country !~ /^(?:DE|FR|US)/ [if-unset: US]
   describe UNCOMMON_COUNTRY Message is sent from uncommon country
   tflags UNCOMMON_COUNTRY noautolearn
   score UNCOMMON_COUNTRY 0.1
