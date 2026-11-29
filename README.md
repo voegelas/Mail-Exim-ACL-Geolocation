@@ -28,19 +28,20 @@ module searches the directories "/var/lib/GeoIP", "/usr/local/share/GeoIP",
 "/usr/share/GeoIP", "/opt/share/GeoIP" and "/var/db/GeoIP" for the
 following database files:
 
-* GeoIP2-Country.mmdb
-* GeoIP2-City.mmdb
 * dbip-country.mmdb
-* dbip-city.mmdb
-* GeoLite2-Country.mmdb
-* GeoLite2-City.mmdb
 * dbip-country-lite.mmdb
-* dbip-city-lite.mmdb
+* GeoIP2-Country.mmdb
+* GeoLite2-Country.mmdb
 
-* GeoIP2-ASN.mmdb
+* dbip-city.mmdb
+* dbip-city-lite.mmdb
+* GeoIP2-City.mmdb
+* GeoLite2-City.mmdb
+
 * dbip-asn.mmdb
-* GeoLite2-ASN.mmdb
 * dbip-asn-lite.mmdb
+* GeoIP2-ASN.mmdb
+* GeoLite2-ASN.mmdb
 
 ## INSTALLATION
 
