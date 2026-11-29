@@ -164,11 +164,14 @@ the message header.
 
     warn
       domains = +local_domains : +relay_to_domains
-
       set acl_m_country_code = ${perl{country_code}{$sender_host_address}}
+      condition = ${if def:acl_m_country_code}
       add_header = X-Sender-Host-Country: $acl_m_country_code
 
+    warn
+      domains = +local_domains : +relay_to_domains
       set acl_m_asn = ${perl{asn_lookup}{$sender_host_address}}
+      condition = ${if def:acl_m_asn}
       add_header = X-Sender-Host-ASN: $acl_m_asn
 
 =head2 SpamAssassin
@@ -178,7 +181,7 @@ the message is sent from a country that you usually don't get email from.
 
   bayes_ignore_header X-Sender-Host-Country
 
-  header UNCOMMON_COUNTRY X-Sender-Host-Country !~ /^(?:DE|FR|US)/ [if-unset: US]
+  header UNCOMMON_COUNTRY X-Sender-Host-Country !~ /^(?:DE|FR|US)/
   describe UNCOMMON_COUNTRY Message is sent from uncommon country
   tflags UNCOMMON_COUNTRY noautolearn
   score UNCOMMON_COUNTRY 0.1
